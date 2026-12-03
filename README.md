@@ -1,2 +1,33 @@
 # codex1
 黑暗血时代解读
+
+正文、旧版和作者答疑均可用 Python 3.11 及以上版本在本地检索。以下命令在仓库根目录运行。首次运行会建立 SQLite 索引，原件或索引程序有变动时会自动重建。可长期保存的人工解读在 [reading/notes.json](reading/notes.json)，阅读方法和交接记录在[解读框架](解读框架.md)。
+
+```sh
+python3 reading/library.py search 天轨 --until 160
+python3 reading/library.py search 追溯 --title 我好想她
+python3 reading/library.py read 新版 86913 86925
+python3 reading/library.py search --source 旧版 章节名出错
+python3 reading/library.py search --source 答疑 封兽符
+python3 reading/library.py search --any 离火元符 离火符 --limit 5
+python3 reading/library.py notes 动机
+python3 reading/library.py impact 天轨-01
+python3 reading/library.py check
+```
+
+默认搜索第二版。多词默认须在同一段出现，`--any` 返回含任一词的段落。正文以原文件行号定位，答疑以 Word 段号定位并整组返回。限定阅读进度时使用当前版本的行号，答疑时间未定，单独查询。搜索结果按原文顺序排列，末尾出现续查提示时可按提示翻页。标题是邻近原始标题，章末附言和分卷文字也保留在原位。
+
+### 查人物、势力和命题
+
+```sh
+python3 reading/library.py people 大俊
+python3 reading/library.py people 神国-新
+python3 reading/library.py notes 火虫 --kind 体系
+python3 reading/library.py notes --kind 势力
+python3 reading/library.py notes --kind 世界观
+python3 reading/library.py notes --kind 推论
+python3 reading/library.py notes --kind 命题
+python3 reading/library.py impact 古战-02
+```
+
+独立的[人物库源文件](reading/人物.sql)含人物和事件两张表。检索或校验时会生成可单独用 SQLite 打开的 `.reading-cache/人物.sqlite`。按名字、称谓、事件用语或专题编号可以调出人物线。人物记录依原文出场顺序显示，并另记事件时期，因而能分辨古战发生与后来作证。事件末尾的编号可用 `notes 编号` 查论据，原文可用 `read 新版 起始行 结束行` 回读。[专题条目](reading/专题.json)与既有笔记共享编号和依赖关系。
